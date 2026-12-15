@@ -36,7 +36,7 @@ const Inscricao: React.FC<InscricaoProps> = ({
   const calcularValorIngressos = (qtd: number) => {
     const pares = Math.floor(qtd / 2);
     const avulsos = qtd % 2;
-    return (pares * 100) + (avulsos * 55);
+    return (pares * 110) + (avulsos * 60);
   };
 
   const removeParticipant = (index: number) => {
@@ -70,7 +70,7 @@ const Inscricao: React.FC<InscricaoProps> = ({
   const handleListaEspera = async (e: React.FormEvent) => {
     e.preventDefault();
     if (listaEsperaNome.trim().length < 3 || listaEsperaFone.length < 14) {
-      alert("Preencha seus dados corretamente!"); 
+      alert("Preencha seus dados corretamente!");
       return;
     }
 
@@ -137,7 +137,7 @@ const Inscricao: React.FC<InscricaoProps> = ({
         contatoEmergencia: mainEmergency
       });
 
-      // 2. 🚀 EXIBE O QR CODE E O PIX COPIA E COLA DIRETO NA SUA TELA (SEM REDIRECIONAR)
+      // 2. EXIBE O QR CODE E O PIX COPIA E COLA DIRETO NA TELA
       if (mpData.point_of_interaction?.transaction_data) {
         onPixGerado({
           qrCodePix: mpData.point_of_interaction.transaction_data.qr_code,
@@ -168,8 +168,7 @@ const Inscricao: React.FC<InscricaoProps> = ({
   }
 
   // ESTADO 2: VAGAS ESGOTADAS -> LISTA DE ESPERA VIP
-  // 🚀 MUDANÇA AQUI: Alterado para 'true' para forçar o site a ficar em modo ESGOTADO.
-  if (true) {
+  if (vagasOcupadas >= LIMITE_VAGAS) {
     return (
       <div className="animate-in fade-in zoom-in duration-500">
         <div className="text-center mb-8">
@@ -214,12 +213,11 @@ const Inscricao: React.FC<InscricaoProps> = ({
   }
 
   // ESTADO 3: FORMULÁRIO NORMAL DE COMPRA (100% focado no PIX)
-  // (Este formulário está escondido agora porque forçamos o Estado 2 acima)
   return (
     <>
       <div className="text-center mb-10 relative">
         <h2 className="text-4xl font-black uppercase italic tracking-tighter text-white">INSCRIÇÃO</h2>
-        <p className="text-emerald-500 text-sm font-bold mt-2 tracking-widest">R$ 55 INDIVIDUAL | R$ 100 VOCÊ + 1 AMIGO</p>
+        <p className="text-emerald-500 text-sm font-bold mt-2 tracking-widest">R$ 60 INDIVIDUAL | R$ 110 CASADINHA (R$ 55 CADA)</p>
         
         {/* Selo limpo apenas com PIX */}
         <div className="flex items-center justify-center gap-2 mt-3 text-emerald-400 text-[11px] font-bold uppercase tracking-wider">

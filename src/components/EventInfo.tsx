@@ -1,6 +1,25 @@
 // src/components/EventInfo.tsx
 
-import { Calendar, MapPin, Trophy, Clock, Mountain, Droplets, Info, Trash2, ShieldCheck, Waves, Maximize2, Ticket, VolumeX, QrCode, Coffee } from 'lucide-react';
+import {
+  Calendar,
+  MapPin,
+  Trophy,
+  Clock,
+  Mountain,
+  Droplets,
+  Info,
+  Trash2,
+  ShieldCheck,
+  Waves,
+  Maximize2,
+  Ticket,
+  VolumeX,
+  QrCode,
+  Car,
+  Users,
+  Award,
+  Play,
+} from 'lucide-react';
 import { motion } from 'framer-motion';
 
 const InfoRow = ({ icon, title, text }: any) => (
@@ -29,59 +48,169 @@ export default function EventInfo({ images, setSelectedImg }: EventInfoProps) {
   return (
     <div className="lg:col-span-2 space-y-16">
       <section>
-        <h2 className="text-2xl font-black uppercase italic mb-6 border-b border-zinc-900 pb-2 text-zinc-500">Descrição do evento</h2>
+        <h2 className="text-2xl font-black uppercase italic mb-6 border-b border-zinc-900 pb-2 text-zinc-500">
+          Descrição do evento
+        </h2>
         <div className="space-y-6 text-zinc-400 text-lg leading-relaxed">
-          <p className="text-white font-bold italic">Trilha Santuário Dos três reinos</p>
-          <p>Precisa dar uma pausa na rotina? O projeto <span className="text-white font-bold text-emerald-500">Vem Para Trilha</span> preparou uma manhã de imersão completa na natureza para você respirar novos ares.</p>
-          <p>Nossa rota foi cuidadosamente desenhada para unir o desafio da caminhada com a paz da contemplação. Venha gastar energia na trilha e fechar a experiência com um refrescante banho de rio.</p>
+          <p className="text-white font-bold italic">Trilha Aldeia dos Câmaras</p>
+          <p>
+            Precisa dar uma pausa na rotina? O projeto{' '}
+            <span className="text-emerald-500 font-bold">Vem Para Trilha</span> preparou uma manhã de imersão completa na natureza em Aldeia para você respirar novos ares.
+          </p>
+          <p>
+            Serão <strong className="text-white">11 km de percurso</strong> (nível médio para difícil), unindo o desafio da caminhada com a paz da contemplação e um refrescante banho de rio pelo caminho.
+          </p>
         </div>
+
         <div className="mt-10">
-          <h2 className="text-xl font-black uppercase italic mb-6 text-zinc-500 tracking-widest">Explore o Cenário</h2>
+          <h2 className="text-xl font-black uppercase italic mb-6 text-zinc-500 tracking-widest">
+            Explore o Cenário
+          </h2>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            {images.map((img, i) => (
-              <motion.div key={i} whileHover={{ scale: 1.05 }} className="relative aspect-square rounded-2xl overflow-hidden cursor-pointer group shadow-lg border border-zinc-900" onClick={() => setSelectedImg(img)}>
-                <img src={img} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
-                <div className="absolute inset-0 bg-emerald-500/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center"><Maximize2 className="text-white" size={24} /></div>
-              </motion.div>
-            ))}
+            {images.map((media, i) => {
+              const isVideo = media.endsWith('.mp4');
+              return (
+                <motion.div
+                  key={i}
+                  whileHover={{ scale: 1.05 }}
+                  className="relative aspect-[3/4] rounded-2xl overflow-hidden cursor-pointer group shadow-lg border border-zinc-900 bg-zinc-900"
+                  onClick={() => setSelectedImg(media)}
+                >
+                  {isVideo ? (
+                    <>
+                      <video
+                        src={media}
+                        muted
+                        loop
+                        autoPlay
+                        playsInline
+                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                      />
+                      <div className="absolute top-3 right-3 bg-black/60 backdrop-blur-sm p-2 rounded-full border border-white/20">
+                        <Play className="text-emerald-400 fill-emerald-400" size={14} />
+                      </div>
+                    </>
+                  ) : (
+                    <img
+                      src={media}
+                      alt={`Cenário da Trilha Aldeia dos Câmaras ${i + 1}`}
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                    />
+                  )}
+                  <div className="absolute inset-0 bg-emerald-500/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                    {isVideo ? (
+                      <Play className="text-white fill-white" size={28} />
+                    ) : (
+                      <Maximize2 className="text-white" size={24} />
+                    )}
+                  </div>
+                </motion.div>
+              );
+            })}
           </div>
         </div>
       </section>
 
       <section className="grid grid-cols-1 md:grid-cols-2 gap-10">
-        <div className="col-span-full"><h2 className="text-2xl font-black uppercase italic mb-6 border-b border-zinc-900 pb-2 text-zinc-500">Sobre o evento</h2></div>
-        <InfoRow icon={<Calendar />} title="Data" text="01 de novembro de 2026" />
-        <InfoRow icon={<Clock />} title="Horário" text="06:30 às 12:00" />
-        <a href="https://www.google.com/maps/place/?q=place_id:ChIJ4-tYpb8RqwcRxSQFPEP7it4" target="_blank" rel="noopener noreferrer" className="hover:opacity-80 transition-opacity"><InfoRow icon={<MapPin className="text-emerald-500" />} title="Localização" text="Guabiraba, Recife - PE" /></a>
-        <InfoRow icon={<Trophy />} title="Investimento" text="R$ 55 Individual | R$ 100 (Você + 1 Amigo)" />
+        <div className="col-span-full">
+          <h2 className="text-2xl font-black uppercase italic mb-6 border-b border-zinc-900 pb-2 text-zinc-500">
+            Sobre o evento
+          </h2>
+        </div>
+        <InfoRow icon={<Calendar />} title="Data" text="24 de janeiro de 2027" />
+        <InfoRow icon={<Clock />} title="Horário" text="Concentração 06:30 | Saída 07:00" />
+        <a
+          href="https://www.google.com/maps/search/?api=1&query=Aldeia,+Camaragibe+-+PE"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="hover:opacity-80 transition-opacity"
+        >
+          <InfoRow icon={<MapPin className="text-emerald-500" />} title="Localização" text="Aldeia, Camaragibe - PE" />
+        </a>
+        <InfoRow icon={<Mountain />} title="Percurso e Nível" text="11 km • Médio para difícil" />
+        <InfoRow icon={<Trophy />} title="Investimento (1º Lote)" text="R$ 60 Individual | R$ 110 Casadinha (R$ 55 cada)" />
+        <InfoRow icon={<Award />} title="Incluso" text="Guia e medalha de participação" />
       </section>
 
       <section>
-        <h2 className="text-2xl font-black uppercase italic mb-6 border-b border-zinc-900 pb-2 text-zinc-500">O QUE LEVAR? (RECOMENDAÇÕES)</h2>
+        <h2 className="text-2xl font-black uppercase italic mb-6 border-b border-zinc-900 pb-2 text-zinc-500">
+          O QUE LEVAR? (RECOMENDAÇÕES)
+        </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <CheckItem icon={<Droplets />} text="Água (pelo menos 1,5 litro)" />
           <CheckItem icon={<ShieldCheck />} text="Protetor solar e repelente" />
           <CheckItem icon={<Waves />} text="Roupa de banho e toalha" />
           <CheckItem icon={<Info />} text="Boné ou chapéu" />
-          <CheckItem icon={<Mountain />} text="Calçados confortáveis" />
+          <CheckItem icon={<Mountain />} text="Calçados confortáveis para trilha" />
           <CheckItem icon={<Trash2 />} text="Sacola para seu lixo" />
         </div>
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-2xl font-black uppercase italic mb-6 text-emerald-500 tracking-tighter">INFORMAÇÕES IMPORTANTES</h2>
+        <h2 className="text-2xl font-black uppercase italic mb-6 text-emerald-500 tracking-tighter">
+          INFORMAÇÕES IMPORTANTES
+        </h2>
         <div className="grid md:grid-cols-2 gap-6">
-          <div className="bg-red-500/10 p-6 rounded-2xl border border-red-500/20 flex gap-5 col-span-1 md:col-span-2 shadow-inner">
-            <ShieldCheck className="text-red-500 shrink-0" size={32}/>
+          <div className="bg-zinc-800/40 p-6 rounded-2xl border border-zinc-700/50 flex gap-5">
+            <Ticket className="text-emerald-500 shrink-0" size={32} />
             <div>
-              <h4 className="font-bold text-red-500 uppercase text-sm mb-2 tracking-widest">Acesso Restrito (Sem Penetra)</h4>
-              <p className="text-sm text-zinc-300 leading-relaxed">A área do evento é uma <strong className="text-white">propriedade privada</strong>. Somente pessoas com o nome na lista oficial de pagantes poderão entrar.</p>
+              <h4 className="font-bold text-white uppercase text-sm mb-2 tracking-widest">Investimento (1º Lote)</h4>
+              <p className="text-sm text-zinc-400 leading-relaxed">
+                <strong className="text-white">R$ 60,00</strong> (Individual) ou{' '}
+                <strong className="text-white">R$ 110,00</strong> na Casadinha (R$ 55,00 por pessoa). Vagas limitadas.
+              </p>
             </div>
           </div>
-          <div className="bg-zinc-800/40 p-6 rounded-2xl border border-zinc-700/50 flex gap-5"><Ticket className="text-emerald-500 shrink-0" size={32}/><div><h4 className="font-bold text-white uppercase text-sm mb-2 tracking-widest">Investimento</h4><p className="text-sm text-zinc-400 leading-relaxed">R$ 55,00 (Individual) ou R$ 100,00 (Você + 1 Amigo). Vagas limitadas.</p></div></div>
-          <div className="bg-zinc-800/40 p-6 rounded-2xl border border-zinc-700/50 flex gap-5"><VolumeX className="text-emerald-500 shrink-0" size={32}/><div><h4 className="font-bold text-white uppercase text-sm mb-2 tracking-widest">Som e Natureza</h4><p className="text-sm text-zinc-400 leading-relaxed">Não é permitido o uso de caixas de som em volume alto.</p></div></div>
-          <div className="bg-zinc-800/40 p-6 rounded-2xl border border-zinc-700/50 flex gap-5"><QrCode className="text-emerald-500 shrink-0" size={32}/><div><h4 className="font-bold text-white uppercase text-sm mb-2 tracking-widest">Pagamento via PIX</h4><p className="text-sm text-zinc-400 leading-relaxed">Confirmação automática via PIX. Acréscimo de taxa de <strong className="text-emerald-500">R$ 1,00</strong>.</p></div></div>
-          <div className="bg-zinc-800/40 p-6 rounded-2xl border border-zinc-700/50 flex gap-5"><Coffee className="text-emerald-500 shrink-0" size={32}/><div><h4 className="font-bold text-white uppercase text-sm mb-2 tracking-widest">Café Coletivo</h4><p className="text-sm text-zinc-400 leading-relaxed">Pedimos que cada participante leve um item para compartilhar.</p></div></div>
+
+          <div className="bg-zinc-800/40 p-6 rounded-2xl border border-zinc-700/50 flex gap-5">
+            <Car className="text-emerald-500 shrink-0" size={32} />
+            <div>
+              <h4 className="font-bold text-white uppercase text-sm mb-2 tracking-widest">Transporte</h4>
+              <p className="text-sm text-zinc-400 leading-relaxed">
+                Não haverá transporte incluso. Cada participante deve se deslocar até o ponto de encontro por conta própria.
+              </p>
+            </div>
+          </div>
+
+          <div className="bg-zinc-800/40 p-6 rounded-2xl border border-zinc-700/50 flex gap-5">
+            <Users className="text-emerald-500 shrink-0" size={32} />
+            <div>
+              <h4 className="font-bold text-white uppercase text-sm mb-2 tracking-widest">Crianças</h4>
+              <p className="text-sm text-zinc-400 leading-relaxed">
+                Crianças são permitidas, desde que consigam acompanhar o ritmo e o percurso de 11 km (médio para difícil).
+              </p>
+            </div>
+          </div>
+
+          <div className="bg-zinc-800/40 p-6 rounded-2xl border border-zinc-700/50 flex gap-5">
+            <Award className="text-emerald-500 shrink-0" size={32} />
+            <div>
+              <h4 className="font-bold text-white uppercase text-sm mb-2 tracking-widest">O que está incluso</h4>
+              <p className="text-sm text-zinc-400 leading-relaxed">
+                Acompanhamento de guia durante todo o percurso e medalha de participação ao final da trilha.
+              </p>
+            </div>
+          </div>
+
+          <div className="bg-zinc-800/40 p-6 rounded-2xl border border-zinc-700/50 flex gap-5">
+            <VolumeX className="text-emerald-500 shrink-0" size={32} />
+            <div>
+              <h4 className="font-bold text-white uppercase text-sm mb-2 tracking-widest">Som e Natureza</h4>
+              <p className="text-sm text-zinc-400 leading-relaxed">
+                Não é permitido o uso de caixas de som em volume alto.
+              </p>
+            </div>
+          </div>
+
+          <div className="bg-zinc-800/40 p-6 rounded-2xl border border-zinc-700/50 flex gap-5">
+            <QrCode className="text-emerald-500 shrink-0" size={32} />
+            <div>
+              <h4 className="font-bold text-white uppercase text-sm mb-2 tracking-widest">Pagamento via PIX</h4>
+              <p className="text-sm text-zinc-400 leading-relaxed">
+                Confirmação automática via PIX. Acréscimo de taxa de <strong className="text-emerald-500">R$ 1,00</strong>.
+              </p>
+            </div>
+          </div>
         </div>
       </section>
     </div>

@@ -1,3 +1,4 @@
+// api/gerar-pix.js
 import { createClient } from '@supabase/supabase-js';
 
 const supabaseUrl = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL || 'https://revyeudqlndidaiprabc.supabase.co';
@@ -38,7 +39,7 @@ export default async function handler(req, res) {
     const titular = participantes[0];
     const cpfTitular = titular.cpf ? String(titular.cpf).replace(/\D/g, '') : '';
     const telefoneTitular = titular.phone ? String(titular.phone).replace(/\D/g, '') : '';
-    
+
     if (cpfTitular.length !== 11) {
       return res.status(400).json({ error: 'CPF do titular com formato inválido para o Mercado Pago.' });
     }
@@ -47,9 +48,7 @@ export default async function handler(req, res) {
     // 🛡️ REGRA DE NEGÓCIO: LIMPEZA DE CADASTROS PENDENTES REPETIDOS DO MESMO CPF
     // ============================================================================
     console.log(`[VERIFICAÇÃO] Checando se o CPF ${cpfTitular} já tem inscrições pendentes antigas...`);
-    
-    // Deleta qualquer inscrição PENDENTE (pago = false) vinculada a esse mesmo CPF
-    // Nota: As que já estão PAGAS (pago = true) ficam intocadas em segurança!
+
     const { error: erroLimpeza } = await supabase
       .from('inscricao_trilha')
       .delete()
@@ -61,7 +60,6 @@ export default async function handler(req, res) {
     } else {
       console.log(`[LIMPEZA CONCLUÍDA] Tentativas pendentes antigas do CPF ${cpfTitular} foram removidas para dar lugar à mais recente.`);
     }
-    // ============================================================================
 
     // Descobre o domínio automaticamente para o Webhook
     const hostAtual = req.headers['x-forwarded-host'] || req.headers['host'] || 'vemparatrilha.vercel.app';
@@ -71,7 +69,7 @@ export default async function handler(req, res) {
     const payerName = (titular.name || 'Participante Trilha').trim().split(" ");
     const firstName = payerName[0];
     const lastName = payerName.length > 1 ? payerName.slice(1).join(" ") : "Trilheiro";
-    
+
     console.log(`[PIX DIRETO] Gerando QR Code de R$ ${Number(valorTotal).toFixed(2)} para ${firstName}...`);
 
     // === 1. GERAÇÃO DIRETA DE PIX NO MERCADO PAGO ===
@@ -80,11 +78,11 @@ export default async function handler(req, res) {
       headers: {
         'Authorization': `Bearer ${process.env.MP_ACCESS_TOKEN}`,
         'Content-Type': 'application/json',
-        'X-Idempotency-Key': `pix-${Date.now()}-${cpfTitular}` // Previne cobranças duplicadas
+        'X-Idempotency-Key': `pix-${Date.now()}-${cpfTitular}`
       },
       body: JSON.stringify({
         transaction_amount: Number(valorTotal),
-        description: `Inscrição Trilha - ${titular.name}`,
+        description: `Inscrição Trilha Aldeia dos Câmaras - ${titular.name}`,
         payment_method_id: 'pix',
         payer: {
           email: emailLimpo,
@@ -92,7 +90,7 @@ export default async function handler(req, res) {
           last_name: lastName,
           identification: { type: 'CPF', number: cpfTitular }
         },
-        external_reference: emailLimpo, 
+        external_reference: emailLimpo,
         notification_url: webhookUrl
       })
     });
@@ -112,7 +110,7 @@ export default async function handler(req, res) {
     const dadosParaSalvar = participantes.map((p, index) => {
       const cpfLimpo = p.cpf ? String(p.cpf).replace(/\D/g, '') : null;
       const telefoneLimpo = p.phone ? String(p.phone).replace(/\D/g, '') : telefoneTitular;
-      
+
       return {
         nome: (p.name || 'Sem Nome').trim(),
         email: index === 0 ? emailLimpo : ((p.email || emailLimpo).trim()),
@@ -125,7 +123,7 @@ export default async function handler(req, res) {
     });
 
     const { error: erroInsert } = await supabase.from('inscricao_trilha').insert(dadosParaSalvar);
-    
+
     if (erroInsert) {
       console.error("[SUPABASE ERRO] Falha ao salvar inscritos:", erroInsert);
       throw new Error(`Erro ao registrar no banco de dados: ${erroInsert.message}`);

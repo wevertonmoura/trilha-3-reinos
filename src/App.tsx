@@ -31,7 +31,8 @@ const App = () => {
   const [dadosPix, setDadosPix] = useState<DadosPix | null>(null);
   const [participantesPix, setParticipantesPix] = useState<Participante[]>([]);
 
-  const images = ["/foto1.jpg", "/foto2.jpg", "/foto3.jpg", "/foto4.jpg"];
+  // Galeria com fotos e vídeos da pasta public/
+  const images = ["/foto1.jpg", "/video1.mp4", "/foto2.jpg", "/video2.mp4"];
 
   // Checa se veio ?admin=true na URL
   useEffect(() => {
@@ -89,12 +90,43 @@ const App = () => {
   return (
     <div className="min-h-screen bg-zinc-950 text-zinc-100 font-sans selection:bg-emerald-500 overflow-x-hidden">
       
-      {/* MODAL DE IMAGEM */}
+      {/* MODAL DE IMAGEM E VÍDEO */}
       <AnimatePresence>
         {selectedImg && (
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-[100] bg-black/95 flex items-center justify-center p-4 cursor-pointer" onClick={() => setSelectedImg(null)}>
-            <button className="absolute top-6 right-6 text-white bg-white/10 p-2 rounded-full hover:bg-white/20 transition-all"><X size={32}/></button>
-            <motion.img initial={{ scale: 0.9 }} animate={{ scale: 1 }} src={selectedImg} className="max-w-full max-h-full rounded-2xl shadow-2xl object-contain" />
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[100] bg-black/95 flex items-center justify-center p-4 cursor-pointer"
+            onClick={() => setSelectedImg(null)}
+          >
+            <button
+              className="absolute top-6 right-6 text-white bg-white/10 p-2 rounded-full hover:bg-white/20 transition-all z-10"
+              onClick={() => setSelectedImg(null)}
+            >
+              <X size={32} />
+            </button>
+
+            {selectedImg.endsWith('.mp4') ? (
+              <motion.video
+                initial={{ scale: 0.9 }}
+                animate={{ scale: 1 }}
+                src={selectedImg}
+                controls
+                autoPlay
+                playsInline
+                onClick={(e) => e.stopPropagation()}
+                className="max-w-full max-h-[85vh] rounded-2xl shadow-2xl object-contain"
+              />
+            ) : (
+              <motion.img
+                initial={{ scale: 0.9 }}
+                animate={{ scale: 1 }}
+                src={selectedImg}
+                onClick={(e) => e.stopPropagation()}
+                className="max-w-full max-h-[85vh] rounded-2xl shadow-2xl object-contain"
+              />
+            )}
           </motion.div>
         )}
       </AnimatePresence>

@@ -75,7 +75,7 @@ const AdminPanel: React.FC<AdminProps> = ({ senha, formatarMoeda, fecharAdmin })
           emergencyName: partesEm[0].trim() || 'Não informado',
           emergencyPhone: item.emergencyPhone || partesEm[1]?.trim() || '---',
           status: (item.status === 'pago' || item.pago === true) ? 'pago' : 'pendente',
-          valor: Number(item.valor || 55),
+          valor: Number(item.valor || 60),
           tipo: item.cpf ? 'Titular' : 'Acompanhante',
           dataRegistro: item.created_at || item.criado_em || item.data || new Date().toISOString()
         };
@@ -183,7 +183,7 @@ const AdminPanel: React.FC<AdminProps> = ({ senha, formatarMoeda, fecharAdmin })
   const totalInscritos = inscricoes.length;
   const pagamentosConfirmados = inscricoes.filter(i => i.status === 'pago').length;
   const pagamentosPendentes = inscricoes.filter(i => i.status === 'pendente').length;
-  const receitaTotal = inscricoes.filter(i => i.status === 'pago').reduce((acc, curr) => acc + (curr.valor || 55), 0);
+  const receitaTotal = inscricoes.filter(i => i.status === 'pago').reduce((acc, curr) => acc + (curr.valor || 60), 0);
 
   const inscricoesFiltradas = inscricoes.filter(item => {
     const atendeBusca = 
@@ -206,7 +206,7 @@ const AdminPanel: React.FC<AdminProps> = ({ senha, formatarMoeda, fecharAdmin })
               <p className="text-[10px] font-black tracking-widest text-emerald-500 uppercase">Área Restrita</p>
             </div>
             <h1 className="text-3xl font-black uppercase italic tracking-tighter text-white mt-1">
-              Painel Geral — Trilha 3 Reinos
+              Painel Geral — Trilha Aldeia dos Câmaras
             </h1>
           </div>
 
@@ -291,13 +291,13 @@ const AdminPanel: React.FC<AdminProps> = ({ senha, formatarMoeda, fecharAdmin })
             {inscricoesFiltradas.map((item, idx) => {
               
               // 🚀 LÓGICA DE CASADINHA ADICIONADA AQUI DENTRO DO MAP
-              let nomeWhatsApp = item.name.split(' ')[0]; // Pega o 1º nome do titular
+              let nomeWhatsApp = item.name.split(' ')[0];
               const idPagamento = item.payment_id || item.id_pagamento;
 
               if (idPagamento) {
                 const acompanhantes = inscricoes.filter(d => 
                   (d.payment_id === idPagamento || d.id_pagamento === idPagamento) && 
-                  d.id !== item.id // Garante que não vai pegar a própria pessoa
+                  d.id !== item.id
                 );
                 
                 if (acompanhantes.length > 0) {
@@ -372,7 +372,7 @@ const AdminPanel: React.FC<AdminProps> = ({ senha, formatarMoeda, fecharAdmin })
 
                   <div className="mt-4 pt-3 border-t border-zinc-800/80 flex flex-col gap-3 pl-2">
                     <div className="flex justify-between items-center text-xs font-mono text-zinc-500">
-                      <span>Valor: R$ {limparR$(formatarMoeda(item.valor || 55))}</span>
+                      <span>Valor: R$ {limparR$(formatarMoeda(item.valor || 60))}</span>
                       <span>#{(idx + 1).toString().padStart(3, '0')}</span>
                     </div>
 
@@ -385,7 +385,6 @@ const AdminPanel: React.FC<AdminProps> = ({ senha, formatarMoeda, fecharAdmin })
                         <Pencil size={15} />
                       </button>
 
-                      {/* 🚀 AQUI A GENTE PASSA A VARIÁVEL NOVA (nomeWhatsApp) EM VEZ DE item.name */}
                       <button 
                         onClick={() => chamarNoWhatsApp(item.phone, nomeWhatsApp, item.status === 'pago')} 
                         className="bg-zinc-800 hover:bg-[#25D366] text-zinc-400 hover:text-zinc-950 p-2.5 rounded-xl transition-all border border-zinc-700 hover:border-[#25D366] flex items-center gap-1 text-[11px] font-bold"

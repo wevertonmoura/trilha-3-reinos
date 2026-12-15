@@ -1,3 +1,4 @@
+// api/webhook.js
 import { createClient } from '@supabase/supabase-js';
 import nodemailer from 'nodemailer';
 
@@ -72,7 +73,7 @@ export default async function handler(req, res) {
         const mailOptions = {
           from: `"Vem Para Trilha" <${process.env.EMAIL_USER}>`, 
           to: emailDestinatario,
-          subject: '✅ Vaga Garantida: Trilha 3 Reinos!', 
+          subject: '✅ Vaga Garantida: Trilha Aldeia dos Câmaras!', 
           html: `
             <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; border: 1px solid #e5e7eb; border-radius: 12px; overflow: hidden; background-color: #ffffff; color: #374151;">
               <div style="background-color: #10b981; padding: 25px; text-align: center;">
@@ -87,10 +88,19 @@ export default async function handler(req, res) {
                 </ul>
                 
                 <div style="background-color: #f3f4f6; padding: 20px; border-radius: 10px; margin-top: 25px;">
-                  <h3 style="margin-top: 0; color: #111827; font-size: 18px;">Resumo do Evento</h3>
-                  <p style="margin: 8px 0; font-size: 15px;">📅 <strong>Data:</strong> 01/11/2026 (Domingo)</p>
-                  <p style="margin: 8px 0; font-size: 15px;">⏰ <strong>Horário:</strong> 06:30 às 12:00</p>
-                  <p style="margin: 8px 0; font-size: 15px;">📍 <strong>Local:</strong> Guabiraba, Recife - PE</p>
+                  <h3 style="margin-top: 0; color: #111827; font-size: 18px;">Resumo do Evento — Trilha Aldeia dos Câmaras</h3>
+                  <p style="margin: 8px 0; font-size: 15px;">📅 <strong>Data:</strong> 24/01/2027 (Domingo)</p>
+                  <p style="margin: 8px 0; font-size: 15px;">⏰ <strong>Horário:</strong> Concentração 06:30 | Saída 07:00</p>
+                  <p style="margin: 8px 0; font-size: 15px;">📍 <strong>Local:</strong> Aldeia, Camaragibe - PE</p>
+                  <p style="margin: 8px 0; font-size: 15px;">🥾 <strong>Percurso:</strong> 11 km (Nível médio para difícil)</p>
+                  <p style="margin: 8px 0; font-size: 15px;">🏅 <strong>Incluso:</strong> Guia e medalha de participação</p>
+                  <p style="margin: 8px 0; font-size: 14px; color: #4b5563;">🚗 <strong>Transporte:</strong> Por conta própria (não incluso)</p>
+                </div>
+
+                <div style="text-align: center; margin-top: 25px;">
+                  <a href="https://chat.whatsapp.com/H5DWJOz0wcC2PntYSq1t8y" style="display: inline-block; background-color: #10b981; color: #ffffff; font-weight: bold; text-decoration: none; padding: 14px 24px; border-radius: 8px; font-size: 15px;">
+                    💬 Entrar no Grupo Oficial do WhatsApp
+                  </a>
                 </div>
 
                 <p style="margin-top: 30px; font-size: 14px; color: #4b5563;">Qualquer dúvida, chame nossa equipe diretamente no WhatsApp: <a href="https://wa.me/5581988227739" style="color: #10b981; font-weight: bold; text-decoration: none;">(81) 98822-7739</a></p>
