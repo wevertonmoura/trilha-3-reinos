@@ -297,7 +297,7 @@ const Inscricao: React.FC<InscricaoProps> = ({
               <span>Gerando QR Code do PIX...</span>
             </div>
           ) : (
-            <>Gerar PIX e Pagar (R$ {formatarMoeda(calcularValorIngressos(participants.length) + taxaPix)}) <ChevronRight size={20} /></>
+           <>Gerar PIX e Pagar ({formatarMoeda(calcularValorIngressos(participants.length) + taxaPix)}) <ChevronRight size={20} /></>
           )}
         </button>
       </form>

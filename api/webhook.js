@@ -91,7 +91,7 @@ export default async function handler(req, res) {
                   <h3 style="margin-top: 0; color: #111827; font-size: 18px;">Resumo do Evento — Trilha Aldeia dos Câmaras</h3>
                   <p style="margin: 8px 0; font-size: 15px;">📅 <strong>Data:</strong> 24/01/2027 (Domingo)</p>
                   <p style="margin: 8px 0; font-size: 15px;">⏰ <strong>Horário:</strong> Concentração 06:30 | Saída 07:00</p>
-                  <p style="margin: 8px 0; font-size: 15px;">📍 <strong>Local:</strong> Aldeia, Camaragibe - PE</p>
+                  <p style="margin: 8px 0; font-size: 15px;">📍 <strong>Ponto de Encontro:</strong> Em frente ao Posto BR — Estrada de Aldeia, Km 5 (Camaragibe - PE)</p>
                   <p style="margin: 8px 0; font-size: 15px;">🥾 <strong>Percurso:</strong> 11 km (Nível médio para difícil)</p>
                   <p style="margin: 8px 0; font-size: 15px;">🏅 <strong>Incluso:</strong> Guia e medalha de participação</p>
                   <p style="margin: 8px 0; font-size: 14px; color: #4b5563;">🚗 <strong>Transporte:</strong> Por conta própria (não incluso)</p>

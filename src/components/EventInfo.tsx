@@ -120,12 +120,16 @@ export default function EventInfo({ images, setSelectedImg }: EventInfoProps) {
         <InfoRow icon={<Calendar />} title="Data" text="24 de janeiro de 2027" />
         <InfoRow icon={<Clock />} title="Horário" text="Concentração 06:30 | Saída 07:00" />
         <a
-          href="https://www.google.com/maps/search/?api=1&query=Aldeia,+Camaragibe+-+PE"
+          href="https://www.google.com/maps/search/?api=1&query=Posto+BR+Estrada+de+Aldeia+Km+5+Camaragibe+PE"
           target="_blank"
           rel="noopener noreferrer"
           className="hover:opacity-80 transition-opacity"
         >
-          <InfoRow icon={<MapPin className="text-emerald-500" />} title="Localização" text="Aldeia, Camaragibe - PE" />
+          <InfoRow
+            icon={<MapPin className="text-emerald-500" />}
+            title="Ponto de Encontro"
+            text="Em frente ao Posto BR — Estrada de Aldeia, Km 5"
+          />
         </a>
         <InfoRow icon={<Mountain />} title="Percurso e Nível" text="11 km • Médio para difícil" />
         <InfoRow icon={<Trophy />} title="Investimento (1º Lote)" text="R$ 60 Individual | R$ 110 Casadinha (R$ 55 cada)" />
@@ -165,9 +169,10 @@ export default function EventInfo({ images, setSelectedImg }: EventInfoProps) {
           <div className="bg-zinc-800/40 p-6 rounded-2xl border border-zinc-700/50 flex gap-5">
             <Car className="text-emerald-500 shrink-0" size={32} />
             <div>
-              <h4 className="font-bold text-white uppercase text-sm mb-2 tracking-widest">Transporte</h4>
+              <h4 className="font-bold text-white uppercase text-sm mb-2 tracking-widest">Transporte e Ponto de Encontro</h4>
               <p className="text-sm text-zinc-400 leading-relaxed">
-                Não haverá transporte incluso. Cada participante deve se deslocar até o ponto de encontro por conta própria.
+                Não haverá transporte incluso. Cada participante vai por conta própria até o ponto de encontro:{' '}
+                <strong className="text-white">em frente ao Posto BR da Estrada de Aldeia, Km 5</strong>.
               </p>
             </div>
           </div>
