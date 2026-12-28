@@ -46,19 +46,20 @@ interface EventInfoProps {
 
 export default function EventInfo({ images, setSelectedImg }: EventInfoProps) {
   return (
-    <div className="lg:col-span-2 space-y-16">
+    <div className="w-full lg:flex-1 min-w-0 space-y-16">
       <section>
         <h2 className="text-2xl font-black uppercase italic mb-6 border-b border-zinc-900 pb-2 text-zinc-500">
           Descrição do evento
         </h2>
         <div className="space-y-6 text-zinc-400 text-lg leading-relaxed">
-          <p className="text-white font-bold italic">Trilha Aldeia dos Câmaras</p>
+          <p className="text-white font-bold italic">Trilha Chã da Peroba — Aldeia</p>
           <p>
-            Precisa dar uma pausa na rotina? O projeto{' '}
-            <span className="text-emerald-500 font-bold">Vem Para Trilha</span> preparou uma manhã de imersão completa na natureza em Aldeia para você respirar novos ares.
+            Que tal começar 2027 longe da rotina e com a energia lá em cima? Para abrir a temporada com a{' '}
+            <strong className="text-white">primeira trilha do ano</strong>, o projeto{' '}
+            <span className="text-emerald-500 font-bold">Vem Para Trilha</span> preparou uma manhã inesquecível de imersão na mata em Aldeia — perfeita para respirar ar puro, superar limites e viver boas companhias.
           </p>
           <p>
-            Serão <strong className="text-white">11 km de percurso</strong> (nível médio para difícil), unindo o desafio da caminhada com a paz da contemplação e um refrescante banho de rio pelo caminho.
+            O trajeto conta com <strong className="text-white">11 km de percurso</strong> (nível médio para difícil), combinando o desafio da caminhada com paisagens de tirar o fôlego e paradas refrescantes para banho de rio ao longo do caminho.
           </p>
         </div>
 
@@ -93,7 +94,7 @@ export default function EventInfo({ images, setSelectedImg }: EventInfoProps) {
                   ) : (
                     <img
                       src={media}
-                      alt={`Cenário da Trilha Aldeia dos Câmaras ${i + 1}`}
+                      alt={`Cenário da Trilha Chã da Peroba — Aldeia ${i + 1}`}
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                     />
                   )}
