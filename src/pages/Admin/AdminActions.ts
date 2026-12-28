@@ -20,28 +20,23 @@ export const chamarNoWhatsApp = (telefone: string, nome: string, pago: boolean) 
     return;
   }
 
-  const nomeFormatado = nome || '';
-  const linkGrupo = 'https://chat.whatsapp.com/H5DWJOz0wcC2PntYSq1t8y';
+  const primeiroNome = (nome || '').trim().split(' ')[0] || 'trilheiro(a)';
 
   // 👉 MENSAGEM PARA QUEM PAGOU (CONFIRMAÇÃO DE INSCRIÇÃO)
-  const txtPago = `Fala, ${nomeFormatado}! Tudo bem? ⛰️🔥
+  const txtPago = `Fala, ${primeiroNome}!
 
-Sua inscrição na *Trilha Aldeia dos Câmaras* está *CONFIRMADA*!
+✅ *Sua inscrição foi confirmada com sucesso!*
 
-📌 *Detalhes do evento:*
-📅 Data: 24/01/2027 (Domingo)
-⏰ Concentração: 06h30 | Saída: 07h00
-📍 Local: Aldeia, Camaragibe - PE
-🥾 Percurso: 11 km (Médio para difícil)
-🏅 Incluso: Guia + Medalha de participação
+Para a gente preparar a arte de presença confirmada, por favor:
+1️⃣ Me mande o seu @ do Instagram (e o do seu acompanhante, se tiver).
+2️⃣ Envie uma foto bem massa sua (ou de vocês).
 
-👉 Entre no nosso grupo oficial para receber a localização exata do ponto de encontro e os avisos da trilha:
-${linkGrupo}
+🗓️ *Aviso:* Na semana da trilha, vamos criar um grupo oficial no WhatsApp onde vamos passar todas as informações e tirar todas as dúvidas.
 
-Qualquer dúvida, pode chamar por aqui. Nos vemos na trilha! 🌿🤝`;
+Bora simbora! ⛰️🔥`;
 
   // 👉 MENSAGEM PARA QUEM NÃO PAGOU (LEMBRETE DE PAGAMENTO)
-  const txtPendente = `Fala, ${nomeFormatado}! Tudo bem? ⛰️
+  const txtPendente = `Fala, ${primeiroNome}! Tudo bem? ⛰️
 
 Vi aqui que você iniciou sua inscrição na *Trilha Aldeia dos Câmaras* (24/01/2027), mas o pagamento via PIX ainda ficou pendente.
 
