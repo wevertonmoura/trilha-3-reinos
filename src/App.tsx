@@ -32,7 +32,7 @@ const App = () => {
   const [participantesPix, setParticipantesPix] = useState<Participante[]>([]);
 
   // Galeria com fotos e vídeos da pasta public/
-  const images = ["/foto1.jpg", "/video1.mp4", "/video2.mp4", "/video3.mp4"];
+  const images = ["/foto2.jpg", "/video1.mp4", "/video2.mp4", "/video3.mp4"];
 
   // Checa se veio ?admin=true na URL
   useEffect(() => {
